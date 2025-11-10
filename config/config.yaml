@@ -1,0 +1,73 @@
+# NFL Prediction Tool Configuration
+
+# ESPN API Configuration
+espn_api:
+  base_url: "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
+  core_url: "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl"
+
+  endpoints:
+    scoreboard: "/scoreboard"
+    teams: "/teams"
+    team_detail: "/teams/{team_id}"
+    team_roster: "/teams/{team_id}/roster"
+    game_summary: "/summary?event={event_id}"
+
+  # Season types: 1=preseason, 2=regular, 3=postseason
+  season_types:
+    preseason: 1
+    regular: 2
+    postseason: 3
+
+  # Request settings
+  timeout: 30
+  retry_attempts: 3
+  retry_delay: 2
+
+# Database Configuration
+database:
+  path: "data/nfl_predictions.db"
+  backup_enabled: true
+  backup_path: "data/backups/"
+
+# Model Configuration
+model:
+  default_algorithm: "logistic_regression"
+  test_size: 0.2
+  random_state: 42
+  model_save_path: "data/models/"
+
+  # Logistic Regression hyperparameters
+  logistic_regression:
+    max_iter: 1000
+    solver: "lbfgs"
+    C: 1.0
+
+  # Features to use for predictions
+  features:
+    - "home_advantage"
+    - "win_percentage"
+    - "points_per_game"
+    - "points_allowed_per_game"
+    - "point_differential"
+
+# Data Collection Configuration
+data_collection:
+  current_season: 2025  # ESPN uses 2025 for the 2024 NFL season
+  weeks_to_collect: 10  # Number of weeks to collect for training
+  min_games_for_training: 20  # Minimum games needed before training
+
+# Dashboard Configuration
+dashboard:
+  title: "NFL Game Predictions"
+  port: 8501
+  theme: "light"
+  confidence_thresholds:
+    high: 70  # % confidence for high confidence indicator
+    medium: 60  # % confidence for medium confidence indicator
+    low: 50  # % confidence for low confidence indicator
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/nfl_predictor.log"
